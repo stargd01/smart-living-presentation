@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Living Logistics Park | Executive Proposal</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Theme: Smart Living Corporate Identity */
+        :root {
+            --primary: #f59e0b; /* Amber Gold */
+            --secondary: #0ea5e9; /* Professional Blue */
+            --bg-dark: #0f172a; /* Slate 900 */
+            --glass: rgba(15, 23, 42, 0.85);
+        }
+        
+        body { 
+            font-family: 'Prompt', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #e2e8f0; 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Utility Classes */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        .section-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 2rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scrollbar for lists */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #1e293b; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Inputs */
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: var(--primary); cursor: pointer; margin-top: -8px; border: 2px solid white; box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #334155; border-radius: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-900/95 backdrop-blur-md border-b border-white/5 shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <a href="#intro" class="flex items-center gap-3 group">
+                <img src="https://img2.pic.in.th/pic/Logo34c6e694b1ba09ff.png" alt="Smart Living Block Logo" class="h-10 w-auto object-contain transition group-hover:scale-105">
+                <div class="leading-tight hidden sm:block">
+                    <div class="font-bold text-white text-sm tracking-wide">SMART LIVING BLOCK</div>
+                    <div class="text-[10px] text-slate-400 tracking-wider">TOTAL SOLUTION PARTNER</div>
+                </div>
+            </a>
+            <div class="hidden lg:flex gap-6 text-[11px] font-bold text-slate-300 uppercase tracking-widest">
+                <a href="#service" class="hover:text-amber-400 transition py-2">Service</a>
+                <a href="#location" class="hover:text-amber-400 transition py-2">Location</a>
+                <a href="#concept" class="hover:text-amber-400 transition py-2">Concept</a>
+                <a href="#investment" class="hover:text-amber-400 transition py-2">Investment</a>
+                <a href="#simulator" class="bg-amber-500 text-slate-900 px-4 py-2 rounded-full hover:bg-amber-400 transition shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-calculator mr-1"></i> ROI Simulator
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section id="intro" class="section-screen text-center relative overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="Pic01.png" class="w-full h-full object-cover opacity-30" alt="Project Perspective">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto mt-10 fade-up">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 mb-8 backdrop-blur animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                <span class="text-xs font-bold text-slate-300 tracking-wider">PROJECT PROPOSAL 2025</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-2xl">
+                SMART LIVING <br>
+                <span class="text-gradient">LOGISTICS PARK</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-200 mb-12 font-light max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
+                เปลี่ยนที่ดินเปล่า 11 ไร่ ย่านบางนา-ตราด กม.24 ให้เป็นเครื่องจักรผลิตเงินสดมูลค่า 120 ล้านบาท <br>
+                ด้วยบริการ <strong class="text-amber-400">One-Stop Service</strong> ครบวงจรจากเรา
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
+                <div class="glass-card p-5 border-l-4 border-slate-500">
+                    <div class="text-[10px] text-slate-400 uppercase tracking-widest">Current Land Value</div>
+                    <div class="text-2xl font-bold text-white">48.4 MB</div>
+                </div>
+                <div class="glass-card p-5 border-l-4 border-amber-500 bg-slate-800/50">
+                    <div class="text-[10px] text-slate-400 uppercase tracking-widest">Future Project Value</div>
+                    <div class="text-2xl font-bold text-amber-400">~120 MB</div>
+                </div>
+                <div class="glass-card p-5 border-l-4 border-blue-500">
+                    <div class="text-[10px] text-slate-400 uppercase tracking-widest">Annual Revenue</div>
+                    <div class="text-2xl font-bold text-white">~9.7 MB</div>
+                </div>
+                <div class="glass-card p-5 border-l-4 border-green-500">
+                    <div class="text-[10px] text-slate-400 uppercase tracking-widest">Your Cash Down</div>
+                    <div class="text-2xl font-bold text-green-400">0 THB</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ONE-STOP SERVICE -->
+    <section id="service" class="section-screen bg-slate-900">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Total Solution Partner</h2>
+                <p class="text-slate-400">เราดูแลให้ครบ... จบทุกขั้นตอน เพื่อความสำเร็จของคุณ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-up">
+                <!-- Construction -->
+                <div class="glass-card p-8 text-center group relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-blue-500 group-hover:h-2 transition-all"></div>
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-blue-400 text-3xl">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Construction</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        ควบคุมงานโดยทีมวิศวกรมืออาชีพ ก่อสร้างตามมาตรฐานสากล ส่งมอบงานตรงเวลา งบไม่บานปลาย
+                    </p>
+                </div>
+
+                <!-- Finance -->
+                <div class="glass-card p-8 text-center group relative overflow-hidden bg-slate-800 transform md:scale-105 border-amber-500/30 z-10">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-amber-500 group-hover:h-2 transition-all"></div>
+                    <div class="absolute top-4 right-4 text-[10px] bg-amber-500 text-slate-900 px-2 py-1 rounded font-bold">HIGHLIGHT</div>
+                    <div class="w-16 h-16 bg-amber-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-amber-400 text-3xl">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Financial Support</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        ประสานงานกับ<strong>สถาบันการเงินชั้นนำ</strong> เพื่อจัดหาสินเชื่อ Project Finance ดอกเบี้ยพิเศษ วงเงินสูง อนุมัติไว
+                    </p>
+                </div>
+
+                <!-- Legal -->
+                <div class="glass-card p-8 text-center group relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-green-500 group-hover:h-2 transition-all"></div>
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-green-400 text-3xl">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Legal & Permit</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        ดำเนินการขอใบอนุญาตทุกขั้นตอน (อ.1, อ.6) ตรวจสอบโฉนด และจัดทำสัญญาเช่าอย่างรัดกุม
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LOCATION & CONNECTIVITY -->
+    <section id="location" class="section-screen bg-slate-800/30">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="text-center mb-12 fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Strategic Connectivity</h2>
+                <p class="text-slate-400">วิเคราะห์ 20 จุดยุทธศาสตร์รอบโครงการ Bang Na KM.24</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 fade-up">
+                <!-- Map -->
+                <div class="h-[550px] w-full rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl relative bg-slate-900">
+                    <iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://maps.google.com/maps?q=13.6025,100.7895&z=12&output=embed" allowfullscreen></iframe>
+                    <a href="https://maps.app.goo.gl/nhFgoTgBMdcdU5Gr7" target="_blank" class="absolute bottom-4 left-4 right-4 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-3 px-6 rounded-lg text-center shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-location-arrow"></i> เปิด Google Maps นำทาง
+                    </a>
+                </div>
+
+                <!-- List 20 Items -->
+                <div class="custom-scroll h-[550px] overflow-y-auto pr-2 space-y-2">
+                    <!-- Cat 1 -->
+                    <div class="bg-slate-900/80 sticky top-0 z-10 p-2 border-l-4 border-blue-500 mb-2"><h4 class="text-blue-400 font-bold text-sm uppercase">1. Transportation Hub</h4></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-road w-6"></i> ทางด่วนบูรพาวิถี</span><span class="text-amber-400 font-bold text-xs">5 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-plane w-6"></i> สนามบินสุวรรณภูมิ</span><span class="text-amber-400 font-bold text-xs">20 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-circle-notch w-6"></i> วงแหวนกาญจนาฯ</span><span class="text-amber-400 font-bold text-xs">25 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-road w-6"></i> มอเตอร์เวย์</span><span class="text-amber-400 font-bold text-xs">30 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-ship w-6"></i> ท่าเรือคลองเตย</span><span class="text-amber-400 font-bold text-xs">45 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-ship w-6"></i> ท่าเรือแหลมฉบัง</span><span class="text-amber-400 font-bold text-xs">60 Mins</span></div>
+
+                    <!-- Cat 2 -->
+                    <div class="bg-slate-900/80 sticky top-0 z-10 p-2 border-l-4 border-amber-500 mb-2 mt-4"><h4 class="text-amber-400 font-bold text-sm uppercase">2. Industrial Estates</h4></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-industry w-6"></i> นิคมฯ บางพลี</span><span class="text-amber-400 font-bold text-xs">10 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-industry w-6"></i> นิคมฯ เวลโกรว์</span><span class="text-amber-400 font-bold text-xs">25 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-industry w-6"></i> นิคมฯ บางปู</span><span class="text-amber-400 font-bold text-xs">30 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-industry w-6"></i> นิคมฯ ลาดกระบัง</span><span class="text-amber-400 font-bold text-xs">30 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-industry w-6"></i> นิคมฯ TFD</span><span class="text-amber-400 font-bold text-xs">35 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-industry w-6"></i> อมตะซิตี้ ชลบุรี</span><span class="text-amber-400 font-bold text-xs">40 Mins</span></div>
+
+                    <!-- Cat 3 -->
+                    <div class="bg-slate-900/80 sticky top-0 z-10 p-2 border-l-4 border-purple-500 mb-2 mt-4"><h4 class="text-purple-400 font-bold text-sm uppercase">3. Lifestyle & Amenities</h4></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-cart-shopping w-6"></i> Market Village</span><span class="text-amber-400 font-bold text-xs">10 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-bag-shopping w-6"></i> Mega Bangna</span><span class="text-amber-400 font-bold text-xs">20 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-bag-shopping w-6"></i> Central Village</span><span class="text-amber-400 font-bold text-xs">20 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-tag w-6"></i> Siam Premium Outlets</span><span class="text-amber-400 font-bold text-xs">25 Mins</span></div>
+
+                    <!-- Cat 4 -->
+                    <div class="bg-slate-900/80 sticky top-0 z-10 p-2 border-l-4 border-green-500 mb-2 mt-4"><h4 class="text-green-400 font-bold text-sm uppercase">4. Support & Education</h4></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-hospital w-6"></i> รพ.บางนา 2</span><span class="text-amber-400 font-bold text-xs">5 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-graduation-cap w-6"></i> ม.หัวเฉียวฯ</span><span class="text-amber-400 font-bold text-xs">5 Mins</span></div>
+                    <div class="glass-card p-3 flex justify-between items-center"><span class="text-sm text-slate-300"><i class="fa-solid fa-hospital w-6"></i> รพ.จุฬารัตน์ 3</span><span class="text-amber-400 font-bold text-xs">10 Mins</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CONCEPT & DESIGN -->
+    <section id="concept" class="section-screen bg-slate-900">
+        <div class="max-w-7xl mx-auto w-full">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 text-center fade-up">Design Concept & Master Plan</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start fade-up">
+                <div class="space-y-6">
+                    <!-- Pic02.png -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl border border-slate-700 group">
+                        <img src="Pic02.png" alt="Concept 1" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <!-- ขนาดตาราง.jpg -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl border border-slate-700 group">
+                        <img src="ขนาดตาราง.jpg" alt="Master Plan" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="glass-card p-8 border-l-4 border-amber-500">
+                        <h3 class="text-2xl font-bold text-white mb-4">Functionality First</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            โครงการถูกออกแบบภายใต้แนวคิด "Smart Utility" จัดสรรพื้นที่ 11 ไร่ ให้เกิดประโยชน์สูงสุด รวมพื้นที่เช่า 7,500 ตร.ม. รองรับธุรกิจทุกขนาด
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                <i class="fa-solid fa-truck text-blue-400 mb-2"></i>
+                                <h4 class="text-white text-sm font-bold">Wide Roads</h4>
+                                <p class="text-[10px] text-slate-400">ถนนกว้าง รถเทรลเลอร์สวนกันได้</p>
+                            </div>
+                            <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                <i class="fa-solid fa-dolly text-blue-400 mb-2"></i>
+                                <h4 class="text-white text-sm font-bold">Loading Dock</h4>
+                                <p class="text-[10px] text-slate-400">พื้นยกสูง ขนถ่ายสินค้าสะดวก</p>
+                            </div>
+                            <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                <i class="fa-solid fa-shield-halved text-blue-400 mb-2"></i>
+                                <h4 class="text-white text-sm font-bold">Security</h4>
+                                <p class="text-[10px] text-slate-400">รปภ. 24 ชม. และ CCTV</p>
+                            </div>
+                            <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                                <i class="fa-solid fa-bolt text-blue-400 mb-2"></i>
+                                <h4 class="text-white text-sm font-bold">3-Phase Power</h4>
+                                <p class="text-[10px] text-slate-400">รองรับเครื่องจักร/ห้องเย็น</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pic03.png -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl border border-slate-700 group">
+                        <img src="Pic03.png" alt="Concept 2" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INVESTMENT & FINANCIALS -->
+    <section id="investment" class="section-screen bg-slate-800/30">
+        <div class="max-w-7xl mx-auto w-full">
+            <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-10">Investment Feasibility</h2>
+            
+            <!-- Financial Options -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 fade-up">
+                <div class="glass-card p-6 border-t-4 border-red-500 hover:bg-slate-800">
+                    <div class="text-[10px] text-red-400 font-bold uppercase tracking-widest mb-2">Option A: Fast Track</div>
+                    <h3 class="text-2xl font-bold text-white">7 Years</h3>
+                    <div class="text-xs text-slate-400 mb-4">หมดหนี้ไว แต่ Cashflow ตึง</div>
+                    <p class="text-lg font-mono text-white">~1.06M <span class="text-xs text-slate-500">/mo</span></p>
+                </div>
+                <div class="glass-card p-6 border-t-4 border-blue-500 bg-slate-800 transform scale-105 shadow-xl z-10">
+                    <div class="text-[10px] text-blue-400 font-bold uppercase tracking-widest mb-2">Option B: Balanced (Recommended)</div>
+                    <h3 class="text-2xl font-bold text-white">12 Years</h3>
+                    <div class="text-xs text-slate-400 mb-4">สมดุลสุด กำไรตั้งแต่ปีแรก</div>
+                    <p class="text-lg font-mono text-white">~734k <span class="text-xs text-slate-500">/mo</span></p>
+                </div>
+                <div class="glass-card p-6 border-t-4 border-green-500 hover:bg-slate-800">
+                    <div class="text-[10px] text-green-400 font-bold uppercase tracking-widest mb-2">Option C: Max Cashflow</div>
+                    <h3 class="text-2xl font-bold text-white">15 Years</h3>
+                    <div class="text-xs text-slate-400 mb-4">ผ่อนสบาย กำไรส่วนต่างเยอะ</div>
+                    <p class="text-lg font-mono text-white">~639k <span class="text-xs text-slate-500">/mo</span></p>
+                </div>
+            </div>
+
+            <!-- Simulator -->
+            <div id="simulator" class="glass-card p-8 fade-up bg-slate-900 border-amber-500/30">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-amber-500 text-slate-900 px-3 py-1 rounded font-bold text-xs shadow-lg shadow-amber-500/20">LIVE TOOL</span>
+                    <h3 class="text-2xl font-bold text-white">ROI Calculator</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Controls -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm text-slate-300">
+                                <span>Loan Term (Years)</span>
+                                <span class="text-amber-400 font-mono font-bold"><span id="termVal">15</span> Y</span>
+                            </div>
+                            <input type="range" id="termSlider" min="5" max="20" value="15">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm text-slate-300">
+                                <span>Rent Price (THB/sqm)</span>
+                                <span class="text-green-400 font-mono font-bold"><span id="rentVal">120</span> ฿</span>
+                            </div>
+                            <input type="range" id="rentSlider" min="100" max="200" value="120" step="5">
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 text-center">
+                            <span class="text-xs text-slate-400 uppercase">Monthly Payment</span>
+                            <div id="pmtResult" class="text-xl font-bold text-white my-1">0</div>
+                            <div class="h-px bg-slate-700 my-2"></div>
+                            <span class="text-xs text-slate-400 uppercase">Net Cash Flow</span>
+                            <div id="netResult" class="text-2xl font-bold mt-1">0</div>
+                            <div id="statusText" class="text-[10px] font-bold uppercase mt-1"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart -->
+                    <div class="lg:col-span-8">
+                        <div class="relative h-[300px] w-full">
+                            <canvas id="simChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mt-4 text-center border-t border-slate-700 pt-4">
+                            <div><div class="text-[10px] text-slate-500">Total Profit</div><div id="totalProfit" class="text-amber-400 font-bold">0 MB</div></div>
+                            <div><div class="text-[10px] text-slate-500">Debt Free</div><div id="freeYear" class="text-green-400 font-bold">Y-</div></div>
+                            <div><div class="text-[10px] text-slate-500">Asset Value</div><div class="text-blue-400 font-bold">~210 MB</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER & CONTACT -->
+    <section id="contact" class="section-screen bg-black text-center relative border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-6 z-10 relative fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">
+                พร้อมเริ่มโครงการของคุณหรือยัง?
+            </h2>
+            
+            <div class="glass-card p-10 mb-12 bg-slate-900 border-amber-500/20 max-w-2xl mx-auto">
+                <img src="https://img2.pic.in.th/pic/Logo34c6e694b1ba09ff.png" alt="Company Logo" class="h-20 w-auto object-contain mx-auto mb-6 bg-white rounded-lg p-2 shadow-lg">
+                
+                <h3 class="text-2xl font-bold text-white mb-1">บริษัท สมาร์ท ลีฟวิ่ง บล็อก จำกัด</h3>
+                <p class="text-slate-400 text-xs uppercase tracking-widest mb-8">Smart Living Block Co., Ltd.</p>
+                
+                <div class="space-y-6 text-slate-300 text-sm text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center flex-shrink-0 text-amber-500 border border-slate-700"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4 class="text-white font-bold">Head Office</h4>
+                            <p class="text-slate-400 mt-1">58/8 ถนนกัลปพฤกษ์ แขวงบางแค เขตบางแค กรุงเทพมหานคร 10160</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center flex-shrink-0 text-amber-500 border border-slate-700"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4 class="text-white font-bold">Contact Us</h4>
+                            <a href="tel:0821687299" class="text-xl font-bold text-white hover:text-amber-400 transition block mt-1">082-168-7299</a>
+                            <p class="text-xs text-green-400 mt-1"><i class="fa-solid fa-circle-check mr-1"></i> พร้อมให้คำปรึกษาฟรี</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="window.scrollTo(0,0)" class="text-slate-500 hover:text-white text-xs uppercase tracking-widest underline transition">
+                Back to Top
+            </button>
+            <p class="mt-8 text-[10px] text-slate-700">© 2025 Smart Living Block Co., Ltd. All Rights Reserved.</p>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // --- Animation Observer ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // --- Chart & Logic ---
+        Chart.defaults.font.family = "'Prompt', sans-serif";
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+
+        const ctx = document.getElementById('simChart').getContext('2d');
+        const simChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: 20}, (_, i) => `Y${i+1}`),
+                datasets: [
+                    {
+                        label: 'Profit',
+                        data: [],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Debt',
+                        data: [],
+                        borderColor: '#ef4444',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        tension: 0.1,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1,
+                        callbacks: { label: (ctx) => `${ctx.dataset.label}: ${(ctx.raw/1000000).toFixed(1)}M` }
+                    }
+                },
+                scales: {
+                    y: { ticks: { callback: v => (v/1000000).toFixed(0) + 'M' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        const LOAN = 70000000;
+        const RATE = 0.0725;
+        const AREA = 7500;
+        const OCCUPANCY = 0.90;
+
+        const termSlider = document.getElementById('termSlider');
+        const rentSlider = document.getElementById('rentSlider');
+        const termVal = document.getElementById('termVal');
+        const rentVal = document.getElementById('rentVal');
+        const pmtResult = document.getElementById('pmtResult');
+        const netResult = document.getElementById('netResult');
+        const statusText = document.getElementById('statusText');
+        const totalProfitEl = document.getElementById('totalProfit');
+        const freeYearEl = document.getElementById('freeYear');
+
+        function updateSim() {
+            const years = parseInt(termSlider.value);
+            const rent = parseInt(rentSlider.value);
+
+            termVal.innerText = years;
+            rentVal.innerText = rent;
+
+            const r = RATE / 12;
+            const n = years * 12;
+            const pmt = (LOAN * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            
+            pmtResult.innerText = pmt.toLocaleString('en-US', {maximumFractionDigits:0}) + ' ฿';
+
+            const profitArr = [];
+            const debtArr = [];
+            let loanBal = LOAN;
+            let cumProfit = 0;
+            let currentRent = rent;
+
+            for(let y=1; y<=20; y++) {
+                if(y>1 && (y-1)%3===0) currentRent *= 1.10;
+                const annualRev = AREA * currentRent * OCCUPANCY * 12;
+                let annualPay = 0;
+
+                if(y <= years) {
+                    annualPay = pmt * 12;
+                    const interest = loanBal * RATE;
+                    loanBal -= (annualPay - interest);
+                    if(loanBal < 0) loanBal = 0;
+                } else {
+                    annualPay = 0;
+                    loanBal = 0;
+                }
+                cumProfit += (annualRev - annualPay);
+                profitArr.push(cumProfit);
+                debtArr.push(loanBal);
+            }
+
+            simChart.data.datasets[0].data = profitArr;
+            simChart.data.datasets[1].data = debtArr;
+            simChart.update();
+
+            const monthlyRev = AREA * rent * OCCUPANCY;
+            const netCash = monthlyRev - pmt;
+            
+            netResult.innerText = (netCash > 0 ? '+' : '') + netCash.toLocaleString('en-US', {maximumFractionDigits:0});
+            
+            if(netCash > 0) {
+                netResult.className = "text-2xl font-bold mt-1 text-green-400 font-mono";
+                statusText.innerText = "✅ PROFITABLE";
+                statusText.className = "text-[10px] font-bold mt-1 text-green-500 uppercase tracking-widest";
+            } else {
+                netResult.className = "text-2xl font-bold mt-1 text-red-400 font-mono";
+                statusText.innerText = "⚠️ NEGATIVE FLOW";
+                statusText.className = "text-[10px] font-bold mt-1 text-red-500 uppercase tracking-widest";
+            }
+
+            totalProfitEl.innerText = (cumProfit/1000000).toFixed(1) + ' MB';
+            freeYearEl.innerText = `Year ${years + 1}`;
+        }
+
+        termSlider.addEventListener('input', updateSim);
+        rentSlider.addEventListener('input', updateSim);
+        updateSim();
+    </script>
+</body>
+</html>
